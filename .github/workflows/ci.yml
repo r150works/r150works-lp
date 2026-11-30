@@ -53,7 +53,7 @@ jobs:
 
       - name: No remaining placeholders
         run: |
-          if grep -r "REPLACE_" --include="*.html" .; then
+          if grep -r "REPLACE_" --include="*.html" public; then
             echo "ERROR: REPLACE_ placeholders still present"
             exit 1
           fi
@@ -61,10 +61,7 @@ jobs:
 
       - name: Validate critical content
         run: |
-          # 法人番号13桁が記載されているか
-          grep -q "5010403035802" index.html || (echo "Corporate number missing"; exit 1)
-          # 本店住所が記載されているか
-          grep -q "浜松町ダイヤビル" index.html || (echo "HQ address missing"; exit 1)
-          # 公開窓口メール (info@r150works.com に統一、2026-05-30 方針)
-          grep -q "info@r150works.com" tokushoho.html || (echo "Contact email missing"; exit 1)
+          # 休止中はトップに会社情報を置かない（法人番号・住所のアサートはしない）。法定表示の構造のみ検証
+          grep -q "info@r150works.com" public/tokushoho.html || (echo "Contact email missing"; exit 1)
+          grep -q "<th>事業者の名称</th>" public/tokushoho.html || (echo "Operator name row missing"; exit 1)
           echo "✓ All critical content present"
