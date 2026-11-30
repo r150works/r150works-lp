@@ -13,7 +13,7 @@ R150works 合同会社 公式 LP（Stripe 審査用、既存 r150works.com に�
 
 ```
 r150works-lp/
-├── index.html          # メイン LP（会社紹介 + 3プロダクト + 連絡先）
+├── public/index.html   # 休止のお知らせページ（休止中はトップに会社情報を置かない）
 ├── tokushoho.html      # 特定商取引法に基づく表記
 ├── terms.html          # 利用規約（決済条項中心、他章は要弁護士レビュー）
 ├── privacy.html        # プライバシーポリシー（Stripe 委託条項中心）
@@ -29,14 +29,14 @@ r150works-lp/
 | プレースホルダー | 置換値の例 | 出現ファイル |
 |---|---|---|
 | `[REPLACE_REPRESENTATIVE_NAME]` | 代表者氏名（省略規定で固定・置換不要）| 全ファイル |
-| `[REPLACE_POSTAL_CODE]` | 郵便番号（例: 425-0000）| index, tokushoho |
-| `[REPLACE_ADDRESS]` | 所在地（番地まで、例: 静岡県焼津市◯◯1-2-3）| index, tokushoho |
+| `[REPLACE_POSTAL_CODE]` | 郵便番号（例: 425-0000）| public/tokushoho.html（休止中は public/index.html に置かない） |
+| `[REPLACE_ADDRESS]` | 所在地（番地まで、例: 静岡県焼津市◯◯1-2-3）| public/tokushoho.html（休止中は public/index.html に置かない） |
 | `[REPLACE_PHONE]` | 電話番号（例: 054-XXX-XXXX、なければ「請求により遅滞なく開示」のまま）| tokushoho |
 | `[REPLACE_SUPPORT_EMAIL]` | 公開窓口メール（info@r150works.com に統一、2026-05-30 方針）| 全ファイル |
 | `[REPLACE_PRIVACY_OFFICER_NAME]` | 個人情報保護管理者氏名（通常は代表者と同一）| privacy |
 | `[REPLACE_PRIVACY_OFFICER_EMAIL]` | 個人情報保護管理者メール | privacy |
 | `[REPLACE_LAST_UPDATED]` | 最終更新日（例: 2026年5月31日）| 全ファイル |
-| `[REPLACE_CORPORATE_NUMBER]` | 法人番号13桁 | index |
+| `[REPLACE_CORPORATE_NUMBER]` | 法人番号13桁 | 休止中は public/index.html に記載しない |
 
 ## デプロイ手順
 
@@ -88,7 +88,7 @@ r150works-lp/
 - [ ] `[REPLACE_LAST_UPDATED]` を公開日に設定
 - [ ] `index.html` の3プロダクト紹介の状態が最新（KaigoLog 開発状況等）
 - [ ] `tokushoho.html` の料金が `ai-workspace/30_ビジネス戦略.md` の最新と一致
-- [ ] `privacy.html` の個人情報保護管理者氏名・連絡先を設定
+- [x] `privacy.html` の個人情報保護管理者は職名のみを掲載する（氏名は掲載しない）
 - [ ] `terms.html` の決済以外の章を弁護士レビュー（または最小限の確認）
 - [ ] kaigolog.net ドメインの取得・DNS 設定完了（または「公開準備中」のままでも可）
 - [ ] HTTPS 化確認（r150works.com）

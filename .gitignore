@@ -73,3 +73,6 @@ backend/scripts/ingest/data/raw/
 # ===== 個人情報を含むファイル =====
 # 履歴事項全部証明書等は claude-code/private/ に置く想定
 # private/ 配下は Git 化しない
+
+# 復旧用の原本は会社情報を含むため public リポジトリに置かない。原本は claude-code/_backup/ 配下に保管
+_suspend_backup_20261130/
