@@ -21,7 +21,7 @@
 }
 
 body {
-  font-family: "Noto Sans JP", -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   margin: 0;
   padding: 0;
   color: var(--color-text);
@@ -67,17 +67,25 @@ a:hover {
   color: var(--color-primary);
   text-decoration: none;
   letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .site-nav {
   display: flex;
-  gap: 24px;
-  font-size: 14px;
+  gap: 8px;
+  font-size: 1rem;
 }
 
 .site-nav a {
-  color: var(--color-text);
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .site-nav a:hover {
@@ -298,15 +306,19 @@ a:hover {
 .site-footer .footer-nav {
   display: flex;
   justify-content: center;
-  gap: 24px;
+  gap: 8px 24px;
   margin-bottom: 16px;
   font-size: 14px;
   flex-wrap: wrap;
 }
 
 .site-footer .footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
   color: #ffffff;
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 .site-footer .footer-nav a:hover {
