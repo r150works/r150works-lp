@@ -89,7 +89,7 @@ a:hover {
 }
 
 .site-nav a:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-light);
 }
 
 /* ヒーロー */
@@ -306,7 +306,7 @@ a:hover {
 .site-footer .footer-nav {
   display: flex;
   justify-content: center;
-  gap: 8px 24px;
+  gap: 16px 24px;
   margin-bottom: 16px;
   font-size: 14px;
   flex-wrap: wrap;
@@ -337,4 +337,8 @@ a:hover {
   .section h2 { font-size: 20px; }
   .info-table th { width: 35%; font-size: 13px; }
   .doc-page { padding: 32px 16px; }
+  .site-header { padding: 10px 16px; }
+  .site-header-inner { flex-wrap: wrap; gap: 4px 12px; }
+  .site-logo { font-size: 18px; min-height: 32px; }
+  .site-nav a { padding: 0 8px; }
 }
