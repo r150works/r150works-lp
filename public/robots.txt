@@ -1,2 +1,19 @@
+# クロールは許可し、検索結果からの除外は各ページの meta robots で行う。
+#
+# 2026-12-04 是正：それ以前は `Disallow: /tokushoho.html` を置いていたが、
+# 2つの理由で外した。
+#
+# 理由1＝実質的に効いていなかった。Netlify の pretty URL 配信により
+#   サイト内のリンクは `/tokushoho`（拡張子なし）を指しており、
+#   Disallow が対象にしていた `/tokushoho.html` は誰もリンクしていない。
+#   クローラは拡張子なしの方を辿るため、この規則は素通りされていた。
+#
+# 理由2＝Disallow は再クロールを止めるため、古い検索キャッシュを
+#   かえって長く残す。特商法ページは 2026-12 に本文を是正したので、
+#   再クロールさせて古い（誤った）記載を置き換える必要がある。
+#
+# ★検索結果から落としたいページは、ここで Disallow にせず
+#   そのページの <head> に <meta name="robots" content="noindex"> を入れる。
+#   Disallow したページの noindex は読まれない（クロールされないため）。
 User-agent: *
-Disallow: /tokushoho.html
+Allow: /
