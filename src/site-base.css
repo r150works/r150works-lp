@@ -580,3 +580,7 @@ input, textarea, select { word-break: normal; }
 }
 /* とても狭い画面だけ、名称と読みの間の改行を許す */
 @media (max-width: 360px) { h3 x-nb { white-space: normal; } }
+/* スマホの本文・説明文は行を右端まで詰める（balance/pretty は見出しだけ） */
+@media (max-width: 640px) {
+  p, li, td, dd, figcaption, .section-head p, .section-note, .lead, .hero-oneline, .hero-free, .flag-tagline, .mini-tag { text-wrap: wrap; }
+}

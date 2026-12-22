@@ -7,6 +7,8 @@ const BLOCK = new Set('address article aside body br button dd div dl dt fieldse
 
 // 途中で切らない語（分かち書きが割ってしまうもの）
 const KEEP = /お問い合わせ|問い合わせ|お申し込み|申し込み|お知らせ|組み合わせ|打ち合わせ|取り扱い|受け付け|支払い|切り替え|立ち上げ|取り組み|振り込み|読み取り|書き出し|見直し|手書き|振込|困りごと|受け|見守り|取り引き|繰り返し|引き続き|引き落とし|問い|お試し|お返事|ご覧|ご利用|ご相談|ご登録|ご契約|ご請求|ご負担|お客様|お手続き|お支払|お気軽|連絡網|一つずつ|一時|一括|一部|二丁目|配食事業者|所属先|在り処|お困りごと|お受け|お墓|あおぞらネット銀行|つながって|第\d+条の\d+/g;
+// 分かち書きでは出ないが、改行してよい位置
+const EXTRA = /(?<=ご利用|ご登録)(?=いただ)|(?<=これまで)(?=どおり)|(?<=して)(?=おりません)|(?<=クレジット)(?=カード)/g;
 // 1行に収めたいまとまり（名称と読み、数と単位）
 const NOWRAP = /[A-Za-z][A-Za-z0-9]*（[ぁ-んァ-ヶー]+）|[+＋]?\d[\d,]* (?:円|件|問|通|席|名|分|日間|か月)(?:／月・?)?|○○法第○条|月額 \d[\d,]* 円/g;
 
@@ -52,6 +54,8 @@ export function breakPoints(text) {
     const kept = keep.some(([a]) => a === at) && !/\s$|[（「『]$/.test(text.slice(0, at)) && !PREFIX.test(parts[k - 1].s);
     if (kept || canBreak(parts[k - 1].s, parts[k].s)) out.add(at);
   }
+  // 長い言い回しは、行の右端が大きく空かないよう切れ目を足す
+  for (const m of text.matchAll(EXTRA)) out.add(m.index);
   return out;
 }
 
