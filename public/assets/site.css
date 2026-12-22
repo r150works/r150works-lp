@@ -225,7 +225,7 @@ a { color: var(--primary); text-underline-offset: 3px; }
 }
 
 /* ---------- 製品 ---------- */
-.products-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: var(--s3); max-width: var(--wrap); margin: 0 auto var(--s6); padding: 0 var(--s4); }
+.products-head { display: flex; align-items: baseline; justify-content: center; text-align: center; flex-wrap: wrap; gap: var(--s3); max-width: var(--wrap); margin: 0 auto var(--s6); padding: 0 var(--s4); }
 .products-head .section-kicker { margin-bottom: 6px; }
 .products-head h2 { font-size: clamp(24px, 4vw, 34px); color: var(--primary); margin: 0; font-weight: 700; }
 .products-head .count { font-size: 14px; color: var(--ink-soft); }
