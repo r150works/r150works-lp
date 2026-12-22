@@ -10,7 +10,6 @@
   --color-border: #e5e7eb;
   --max-width-text: 780px;
   --radius: 6px;
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   color: var(--color-text);
   line-height: 1.85;
   letter-spacing: 0.04em;
@@ -24,11 +23,22 @@
 .doc-page h1 { font-size: 24px; color: var(--color-primary); border-bottom: 2px solid var(--color-primary); padding-bottom: 12px; margin: 0 0 32px; }
 .doc-page h2 { font-size: 18px; color: var(--color-primary); margin: 32px 0 12px; }
 .doc-page h3 { font-size: 16px; color: var(--color-text); margin: 24px 0 8px; }
-.doc-page table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+.doc-page table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
 .doc-page th { text-align: left; padding: 8px 12px; background: var(--color-bg-soft); border: 1px solid var(--color-border); vertical-align: top; }
-.doc-page td { padding: 8px 12px; border: 1px solid var(--color-border); }
+.doc-page td, .doc-page th { overflow-wrap: anywhere; }
+.doc-page td { padding: 8px 12px; background: #fff; border: 1px solid var(--color-border); }
 .doc-page ol, .doc-page ul { padding-left: 24px; }
 .doc-page li { margin: 8px 0; }
-.doc-page .note { font-size: 13px; color: var(--color-text-muted); background: var(--color-bg-soft); padding: 12px 16px; border-left: 3px solid var(--color-primary); border-radius: 0 var(--radius) var(--radius) 0; margin: 16px 0; }
+.doc-page .note { font-size: 14px; color: var(--color-text-muted); background: var(--color-bg-soft); padding: 12px 16px; border-left: 3px solid var(--color-primary); border-radius: 0 var(--radius) var(--radius) 0; margin: 16px 0; }
 .doc-page .contact-inline { display: inline-block; min-height: 44px; padding: 10px 8px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) { .doc-page { padding: 32px 16px; } }
+.doc-page h3[style] { font-size: 16px !important; }
+/* 特商法（外側の表のみ）：見出し列の幅／スマホでは縦積み。本文HTMLは変えずCSSだけで行う */
+.doc-tokushoho > table > tbody > tr > th { width: 8em; }
+@media (max-width: 640px) {
+  .doc-tokushoho > table, .doc-tokushoho > table > tbody, .doc-tokushoho > table > tbody > tr,
+  .doc-tokushoho > table > tbody > tr > th, .doc-tokushoho > table > tbody > tr > td { display: block; width: 100%; }
+  .doc-tokushoho > table > tbody > tr > td { border-top: none; }
+  .doc-tokushoho > table > tbody > tr > th { border-bottom: none; }
+  .doc-tokushoho > table > tbody > tr { margin: 0 0 12px; }
+}

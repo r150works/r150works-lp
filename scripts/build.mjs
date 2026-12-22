@@ -42,6 +42,8 @@ for (const [rel, f] of pages) {
     .replace('{{content}}', () => content);
   // 現在のページのナビに aria-current を付ける
   html = html.replace(new RegExp(`(<nav class="site-nav"[\\s\\S]*?<a href="/${name}")`), '$1 aria-current="page"');
+  // お問い合わせページではヘッダーの「相談する」ボタンを出さない（三本線は残す）
+  if (name === 'contact.html') html = html.replace(/\n\s*<a href="\/contact.html" class="header-cta">相談する<\/a>/, '');
   fs.writeFileSync(out(name), html, 'utf8');
   console.log('generated public/' + name);
 }

@@ -13,12 +13,14 @@ R150works 合同会社 公式 LP（Stripe 審査用、既存 r150works.com に�
 
 ```
 r150works-lp/
-├── public/index.html   # 休止のお知らせページ（休止中はトップに会社情報を置かない）
-├── tokushoho.html      # 特定商取引法に基づく表記
-├── terms.html          # 利用規約（決済条項中心、他章は要弁護士レビュー）
-├── privacy.html        # プライバシーポリシー（Stripe 委託条項中心）
-├── assets/
-│   └── style.css       # 共通スタイル
+├── src/                # 元データ（ここを直す）
+│   ├── layout.html     #   外枠（ヘッダー・フッター）
+│   ├── pages/          #   各ページ本文（legal/ に法定3ページ）
+│   ├── fragments/      #   共通部品
+│   ├── site-base.css / legal-body.css
+├── scripts/build.mjs   # src/ → public/ を生成
+├── public/             # 配信されるもの（生成物）。index/service/works/cases/company/contact/
+│                       #   contact-thanks/tokushoho/terms/privacy の HTML 10枚＋assets/
 └── README.md           # このファイル
 ```
 
@@ -108,7 +110,7 @@ r150works-lp/
 
 ## 2026-12 リニューアル（ブランチ renewal-202612）
 
-- `public/*.html`（terms/privacy/tokushoho を除く）と `public/assets/site.css` は **生成物**。直接編集せず `src/` を直して `node scripts/build.mjs` で再生成する。
+- `public/` の HTML 10枚はすべて **生成物**（`public/assets/site.css` `legal-body.css` も同様）。直接編集せず `src/` を直して `node scripts/build.mjs` で再生成する。法定3ページ（terms/privacy/tokushoho）の元は `src/pages/legal/`。
 - 外枠（ヘッダー・フッター）＝`src/layout.html` の1か所。ページ本文＝`src/pages/`。旧サイト由来の部品＝`src/fragments/`。
 - 手元確認：`public/` をルートにして配信する（例 `cd public && npx serve`）。リンクは `/xxx.html` 形式。
 - お問い合わせフォームは Netlify Forms（`name="contact"`）。通知先メールは Netlify 管理画面の Forms > Form notifications で設定する。
