@@ -10,7 +10,12 @@ const out = (...p) => path.join(root, 'public', ...p);
 const read = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 
 const layout = read(src('layout.html'));
-const include = (s) => s.replace(/\{\{include:([\w./-]+)\}\}/g, (_, f) => read(src(f)));
+// 「作ったもの」のカード数（article.flag-card / mini-card）を数えて差し込む
+const countCards = (s) => (s.match(/<article[^>]*class="[^"]*\b(?:flag-card|mini-card)\b/g) || []).length;
+const include = (s) => s.replace(/\{\{include:([\w./-]+)\}\}/g, (_, f) => {
+  const t = read(src(f));
+  return f === 'fragments/products.html' ? t.replace('{{count}}', String(countCards(t))) : t;
+});
 
 fs.copyFileSync(src('site-base.css'), out('assets', 'site.css'));
 

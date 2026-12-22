@@ -33,9 +33,13 @@
         <span class="brand-sub">合同会社 ／ SinqLog ファミリー</span>
       </span>
     </a>
-    <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <a href="/contact.html" class="header-cta">相談する</a>
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="nav-toggle-label" aria-hidden="true">メニュー</span>
+      </button>
+    </div>
     <nav class="site-nav" id="site-nav" aria-label="グローバルナビ">
       <a href="/service.html">できること</a>
       <a href="/works.html" aria-current="page">作ったもの</a>
@@ -50,15 +54,14 @@
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
   if (!toggle || !nav) return;
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
+    toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  }
+  toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
   nav.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    });
+    a.addEventListener('click', function () { setOpen(false); });
   });
 })();
 </script>
@@ -69,6 +72,9 @@
     <p class="section-kicker">WHAT WE BUILT</p>
     <h1 style="font-size:clamp(24px,4vw,34px);color:var(--primary);margin:0 0 var(--s3);line-height:1.35;">作ったもの</h1>
     <p>私たちがこれまでに作り、実際に動かしている道具とAIです。御社向けの道具づくりにも、ここで培った仕組みを使います。</p>
+  </div>
+  <div class="contact-note notice-full" id="notice">
+    <b>お知らせ（2026年12月掲載）</b>　ご利用中のサービスは、これまでどおりご利用いただけます。クレジットカードのご登録を伴う新規のお申し込みは、有料プランも無料お試しも、当面お受けしておりません。カード登録の不要な無料のご登録・お試しは、これまでどおりご利用いただけます。すでにご契約中のお客様には影響しません。再開の際は、当社サイトでお知らせいたします。
   </div>
   <div class="products-head">
     <div>
@@ -477,7 +483,7 @@
         <a href="/privacy.html">プライバシーポリシー</a>
       </nav>
     </div>
-    <div class="copyright">&copy; 2025-2026 R150works 合同会社. All rights reserved.</div>
+    <div class="copyright">&copy; 2025 R150works 合同会社. All rights reserved.</div>
   </div>
 </footer>
 

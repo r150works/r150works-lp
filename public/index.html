@@ -33,9 +33,13 @@
         <span class="brand-sub">合同会社 ／ SinqLog ファミリー</span>
       </span>
     </a>
-    <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <a href="/contact.html" class="header-cta">相談する</a>
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="nav-toggle-label" aria-hidden="true">メニュー</span>
+      </button>
+    </div>
     <nav class="site-nav" id="site-nav" aria-label="グローバルナビ">
       <a href="/service.html">できること</a>
       <a href="/works.html">作ったもの</a>
@@ -50,15 +54,14 @@
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
   if (!toggle || !nav) return;
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
+    toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  }
+  toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
   nav.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    });
+    a.addEventListener('click', function () { setOpen(false); });
   });
 })();
 </script>
@@ -66,7 +69,7 @@
 <main>
 <div class="notice-band">
   <div class="wrap">
-    <b>お知らせ（2026年12月掲載）</b>　ご利用中のサービスは、これまでどおりご利用いただけます。クレジットカードのご登録を伴う新規のお申し込みは、有料プランも無料お試しも、当面お受けしておりません。カード登録の不要な無料のご登録・お試しは、これまでどおりご利用いただけます。すでにご契約中のお客様には影響しません。再開の際は、このページでお知らせいたします。
+    <b>製品をご利用中の方へ</b>　お申し込みに関するお知らせがあります。<a href="/works.html#notice" class="notice-link">くわしく</a>
   </div>
 </div>
 
@@ -76,8 +79,9 @@
       <h1>現場の「困った」を、<br><span class="mark">AIで仕組み</span>に。</h1>
       <p class="lead">調べる・書く・伝える手間を、御社に合わせた道具で減らします。</p>
       <div class="hero-actions">
-        <a href="/contact.html" class="btn btn-primary">まずは無料で相談する <span class="arrow" aria-hidden="true">→</span></a>
         <span class="hero-oneline">その手間、AIに任せませんか。</span>
+        <a href="/contact.html" class="btn btn-primary">まずは無料で相談する <span class="arrow" aria-hidden="true">→</span></a>
+        <span class="hero-free">ご相談は無料です。カードのご登録はいりません。</span>
       </div>
     </div>
     <figure class="hero-illust">
@@ -147,7 +151,6 @@
           </g>
         </g>
       </svg>
-      <figcaption>現場の「困った」を、公的資料の在り処へ。ひとつの土台で、業種ごとに。</figcaption>
     </figure>
 
   </div>
@@ -175,9 +178,9 @@
     <h2>私たちの3つのお手伝い</h2>
   </div>
   <div class="promise-grid">
-    <div class="promise"><span class="num">1</span><h3>AIの導入を手伝う</h3></div>
-    <div class="promise"><span class="num">2</span><h3>御社に合わせた道具やAIを作る</h3></div>
-    <div class="promise"><span class="num">3</span><h3>効率化のご相談（AIコンサル）</h3></div>
+    <a class="promise promise-link" href="/service.html#help1"><span class="num">1</span><h3>AIの導入を手伝う</h3></a>
+    <a class="promise promise-link" href="/service.html#help2"><span class="num">2</span><h3>御社に合わせた道具やAIを作る</h3></a>
+    <a class="promise promise-link" href="/service.html#help3"><span class="num">3</span><h3>効率化のご相談（AIコンサル）</h3></a>
   </div>
   <div class="center-actions"><a href="/service.html" class="btn btn-ghost">できることを見る <span class="arrow" aria-hidden="true">→</span></a></div>
 </section>
@@ -193,17 +196,6 @@
     <div class="promise"><span class="num">4</span><h3>小さく始められます</h3><p>いきなり大きな仕組みは作りません。1つの作業から試し、効果を見てから広げます</p></div>
   </div>
 </section>
-
-<section class="cta-band">
-  <div class="cta-inner">
-    <h2>その手間、AIに任せませんか。</h2>
-    <p>ご相談は無料です。「こんなことにAIは使える？」という段階でも、お気軽にお聞かせください。</p>
-    <div class="cta-actions">
-      <a href="/contact.html" class="btn btn-primary">まずは無料で相談する <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
 
 <!-- ============ わたしたちの姿勢（旧サイトの文章のまま） ============ -->
 <section class="section" id="promise">
@@ -257,6 +249,17 @@
 
 </section>
 
+<section class="cta-band">
+  <div class="cta-inner">
+    <h2>その手間、AIに任せませんか。</h2>
+    <p>ご相談は無料です。「こんなことにAIは使える？」という段階でも、お気軽にお聞かせください。</p>
+    <div class="cta-actions">
+      <a href="/contact.html" class="btn btn-primary">まずは無料で相談する <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+
 </main>
 
 <!-- ============ フッター（共有部品） ============ -->
@@ -278,7 +281,7 @@
         <a href="/privacy.html">プライバシーポリシー</a>
       </nav>
     </div>
-    <div class="copyright">&copy; 2025-2026 R150works 合同会社. All rights reserved.</div>
+    <div class="copyright">&copy; 2025 R150works 合同会社. All rights reserved.</div>
   </div>
 </footer>
 
