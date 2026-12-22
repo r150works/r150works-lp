@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex">
+<title>できること — R150works 合同会社</title>
+<meta name="description" content="AIの導入支援、御社に合わせた道具やAIづくり、効率化のご相談（AIコンサル）。毎日の仕事が楽になり、それが続くところまでお手伝いします。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+
+<!-- ============ ヘッダー（共有部品） ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <!-- 手描き風モノグラム：紙の印章イメージ -->
+        <svg width="38" height="38" viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1.5" y="1.5" width="35" height="35" rx="10" fill="#1c3464"/>
+          <g stroke="#faf7f0" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 27 V12 h6.5 a4.5 4.5 0 0 1 0 9 H12"/>
+            <path d="M17 21 l6 6"/>
+          </g>
+          <circle cx="27.5" cy="12.5" r="2.4" fill="#b8741a"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">R150works</span>
+        <span class="brand-sub">合同会社 ／ SinqLog ファミリー</span>
+      </span>
+    </a>
+    <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="グローバルナビ">
+      <a href="/service.html" aria-current="page">できること</a>
+      <a href="/works.html">作ったもの</a>
+      <a href="/cases.html">事例</a>
+      <a href="/company.html">会社概要</a>
+      <a href="/contact.html" class="nav-cta">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<script>
+(function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (!toggle || !nav) return;
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
+
+<main>
+<section class="section page-title">
+  <div class="section-head">
+    <p class="section-kicker">WHAT WE DO</p>
+    <h1 style="font-size:clamp(24px,4vw,34px);color:var(--primary);margin:0 0 var(--s3);line-height:1.35;">できること</h1>
+    <p>「AIを入れること」がゴールではありません。毎日の仕事が楽になり、それが続くところまでお手伝いします。</p>
+  </div>
+  <div class="promise-grid wide-text">
+    <div class="promise"><span class="num">①</span><h3>AIの導入を手伝う</h3><p>お困りごとを伺い、御社に合うAIの道具を選びます。設定まで行い、使う方に使い方をお伝えします。</p></div>
+    <div class="promise"><span class="num">②</span><h3>御社に合わせた道具やAIを作る</h3><p>市販の道具では合わないところは、御社の仕事に合わせて小さな道具やAIを作ってお渡しします。</p></div>
+    <div class="promise"><span class="num">③</span><h3>効率化のご相談（AIコンサル）</h3><p>使い始めてからの見直しや、AIで次に効率化できるところのご相談を、月ごとにお受けします。私たちのサービスをそのまま使っていただく形もあります。</p></div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="section-head"><h2>進め方</h2></div>
+  <ol class="steps">
+    <li>無料のご相談（困っていること、今の仕事の流れを伺います）</li>
+    <li>ご提案（AIで楽にできるところと、進め方をお伝えします）</li>
+    <li>導入（選んだ道具の設定と、使い方のお伝え）</li>
+    <li>必要に応じて道具づくり</li>
+    <li>使い始めてからの効率化のご相談（AIコンサル）</li>
+  </ol>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>料金</h2></div>
+  <div class="price-box">ご相談の内容に合わせてお見積もりします。最初のご相談は無料です。</div>
+</section>
+
+<section class="cta-band">
+  <div class="cta-inner">
+    <h2>その手間、AIに任せませんか。</h2>
+    <p>ご相談は無料です。「こんなことにAIは使える？」という段階でも、お気軽にお聞かせください。</p>
+    <div class="cta-actions">
+      <a href="/contact.html" class="btn btn-primary">まずは無料で相談する <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<!-- ============ フッター（共有部品） ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-name">R150works</span>
+        <p>介護・障害福祉・建設・自治会など、現場の「調べる・伝える・つながる」を、公的資料を案内する「司書」のしくみで支えます。</p>
+      </div>
+      <nav class="footer-nav" aria-label="フッターリンク">
+        <a href="/service.html">できること</a>
+        <a href="/works.html">作ったもの</a>
+        <a href="/cases.html">事例</a>
+        <a href="/company.html">会社概要</a>
+        <a href="/contact.html">お問い合わせ</a>
+        <a href="/tokushoho.html">特定商取引法に基づく表記</a>
+        <a href="/terms.html">利用規約</a>
+        <a href="/privacy.html">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="copyright">&copy; 2025-2026 R150works 合同会社. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>

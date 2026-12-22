@@ -105,3 +105,10 @@ r150works-lp/
 
 - 2026-05-26: 初版作成（Claude）。3プロダクト構成 + Stripe 審査要件を満たす最小構成
 - 2026-05-26（同日更新）: r150works.jp → **r150works.com**（既存ドメイン活用）、carelog.jp → **kaigolog.net**（carelog 系全 NG 確認）に統一
+
+## 2026-12 リニューアル（ブランチ renewal-202612）
+
+- `public/*.html`（terms/privacy/tokushoho を除く）と `public/assets/site.css` は **生成物**。直接編集せず `src/` を直して `node scripts/build.mjs` で再生成する。
+- 外枠（ヘッダー・フッター）＝`src/layout.html` の1か所。ページ本文＝`src/pages/`。旧サイト由来の部品＝`src/fragments/`。
+- 手元確認：`public/` をルートにして配信する（例 `cd public && npx serve`）。リンクは `/xxx.html` 形式。
+- お問い合わせフォームは Netlify Forms（`name="contact"`）。通知先メールは Netlify 管理画面の Forms > Form notifications で設定する。

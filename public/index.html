@@ -1,40 +1,286 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex">
-<title>ウェブサイト一時休止のお知らせ</title>
-<style>
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-size:1.0625rem;color:#222;background:#fafafa;line-height:1.8}
-main{max-width:640px;margin:0 auto;padding:64px 20px}
-h1{font-size:1.5rem;margin:0 0 24px}
-p{margin:0 0 16px}
-ul{list-style:none;padding:0;margin:8px 0 0;border-top:1px solid #ddd}
-li{margin:0;border-bottom:1px solid #ddd}
-li a{display:block;min-height:56px;padding:16px 4px;box-sizing:border-box;font-size:1.0625rem;text-decoration:underline}
-a{color:#0b5cad;word-break:break-all}
-a.contact{display:inline-block;min-height:56px;padding:14px 16px;box-sizing:border-box;font-size:1.1875rem;font-weight:700;text-decoration:underline}
-</style>
+<title>R150works 合同会社 — 現場の「困った」を、AIで仕組みに。</title>
+<meta name="description" content="R150works 合同会社は、AIの導入支援と、御社に合わせた道具やAIづくりで、調べる・書く・伝える手間を減らします。まずは無料でご相談ください。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css" />
 </head>
 <body>
+
+<!-- ============ ヘッダー（共有部品） ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <!-- 手描き風モノグラム：紙の印章イメージ -->
+        <svg width="38" height="38" viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1.5" y="1.5" width="35" height="35" rx="10" fill="#1c3464"/>
+          <g stroke="#faf7f0" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 27 V12 h6.5 a4.5 4.5 0 0 1 0 9 H12"/>
+            <path d="M17 21 l6 6"/>
+          </g>
+          <circle cx="27.5" cy="12.5" r="2.4" fill="#b8741a"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">R150works</span>
+        <span class="brand-sub">合同会社 ／ SinqLog ファミリー</span>
+      </span>
+    </a>
+    <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="グローバルナビ">
+      <a href="/service.html">できること</a>
+      <a href="/works.html">作ったもの</a>
+      <a href="/cases.html">事例</a>
+      <a href="/company.html">会社概要</a>
+      <a href="/contact.html" class="nav-cta">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<script>
+(function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (!toggle || !nav) return;
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
+
 <main>
-<h1>一時休止のお知らせ</h1>
-<p style="color:#555">2026年12月 掲載</p>
-<p>このウェブサイト（会社のご案内ページ）は、現在一時休止しています。</p>
-<p><strong>ご利用中のサービスは、これまでどおりご利用いただけます。</strong>サービスの提供を終了・停止するものではありません。</p>
-<p>ご契約・ご請求に関するお手続きも、これまでどおり変わりません。お手続きやご質問は、ご利用中のサービスのサイト、または下記の連絡先までお知らせください。</p>
-<p>これから新しくお申し込みをご検討の方へ：クレジットカードのご登録を伴う新規のお申し込みは、有料プランも無料お試しも、当面お受けしておりません。カード登録の不要な無料のご登録・お試しは、これまでどおりご利用いただけます。すでにご契約中のお客様には影響しません。</p>
-<p>ご連絡は、メールにて承っております。<br>
-<a class="contact" href="mailto:info@r150works.com?subject=お問い合わせ">info@r150works.com</a><br>
-お電話をご希望の方は、上記メールにて事前にご連絡ください。電話番号を遅滞なくお知らせいたします。</p>
-<p>再開の際は、このページでお知らせいたします。</p>
-<h2 style="font-size:1.125rem;margin:40px 0 8px">規約・法定表示</h2>
-<ul>
-<li><a href="/terms.html">利用規約</a></li>
-<li><a href="/privacy.html">プライバシーポリシー</a></li>
-<li><a href="/tokushoho.html">特定商取引法に基づく表記</a></li>
-</ul>
+<div class="notice-band">
+  <div class="wrap">
+    <b>お知らせ（2026年12月掲載）</b>　ご利用中のサービスは、これまでどおりご利用いただけます。クレジットカードのご登録を伴う新規のお申し込みは、有料プランも無料お試しも、当面お受けしておりません。カード登録の不要な無料のご登録・お試しは、これまでどおりご利用いただけます。すでにご契約中のお客様には影響しません。再開の際は、このページでお知らせいたします。
+  </div>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1>現場の「困った」を、<br><span class="mark">AIで仕組み</span>に。</h1>
+      <p class="lead">調べる・書く・伝える手間を、御社に合わせた道具で減らします。</p>
+      <div class="hero-actions">
+        <a href="/contact.html" class="btn btn-primary">まずは無料で相談する <span class="arrow" aria-hidden="true">→</span></a>
+        <span class="hero-oneline">その手間、AIに任せませんか。</span>
+      </div>
+    </div>
+    <figure class="hero-illust">
+      <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="各現場の困りごとを、公的資料の案内でつなぐ様子を描いた線画イラスト">
+        <!-- 背景の柔らかい円 -->
+        <circle cx="260" cy="205" r="176" fill="#fff" stroke="#e4ddcd" stroke-width="1.5"/>
+        <circle cx="260" cy="205" r="176" fill="none" stroke="#d3c9b3" stroke-width="1.5" stroke-dasharray="2 9"/>
+
+        <!-- 中央：司書＝虫眼鏡で資料を案内するデスク -->
+        <g stroke="#232a33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- デスク上の資料 -->
+          <rect x="214" y="196" width="92" height="66" rx="6" fill="#fff"/>
+          <line x1="214" y1="214" x2="306" y2="214"/>
+          <line x1="226" y1="228" x2="284" y2="228"/>
+          <line x1="226" y1="240" x2="272" y2="240"/>
+          <!-- 人物（司書） -->
+          <circle cx="260" cy="150" r="21" fill="#fff"/>
+          <path d="M239 190 q21 -22 42 0" fill="#fff"/>
+        </g>
+        <circle cx="253" cy="148" r="2.4" fill="#232a33"/>
+        <circle cx="267" cy="148" r="2.4" fill="#232a33"/>
+        <path d="M254 158 q6 4 12 0" stroke="#232a33" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <!-- 虫眼鏡（アンバー） -->
+        <g stroke="#b8741a" stroke-width="3" fill="none" stroke-linecap="round">
+          <circle cx="292" cy="232" r="15" fill="#fff"/>
+          <line x1="303" y1="243" x2="316" y2="256"/>
+        </g>
+        <text x="292" y="237" text-anchor="middle" font-size="14" fill="#b8741a" font-weight="700" font-family="'Noto Sans JP',sans-serif">条</text>
+
+        <!-- 4隅の現場ヴィネット＋つなぐ点線 -->
+        <!-- 介護：手＋ハート（左上・アンバー） -->
+        <path d="M170 150 Q120 120 96 96" stroke="#d3c9b3" stroke-width="2" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <g transform="translate(58,58)">
+          <circle cx="20" cy="20" r="26" fill="#fff" stroke="#b8741a" stroke-width="2"/>
+          <g stroke="#b8741a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 30 c-8 -7 -13 -11 -13 -17 a5 5 0 0 1 9 -3 a5 5 0 0 1 8 3 c0 6 -5 10 -13 17 Z" fill="#fbeede"/>
+            <path d="M9 22 q-4 3 -3 8"/>
+          </g>
+        </g>
+        <!-- 障害児支援：芽（右上・グリーン） -->
+        <path d="M350 150 Q404 120 428 96" stroke="#d3c9b3" stroke-width="2" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <g transform="translate(402,58)">
+          <circle cx="20" cy="20" r="26" fill="#fff" stroke="#4FA373" stroke-width="2"/>
+          <g stroke="#4FA373" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 32 V16"/>
+            <path d="M20 20 q-11 -1 -12 -12 q11 1 12 12" fill="#e3f1e9"/>
+            <path d="M20 18 q11 -2 12 -13 q-11 1 -12 13" fill="#e3f1e9"/>
+          </g>
+        </g>
+        <!-- 自治会：家並み（左下・テラコッタ） -->
+        <path d="M186 258 Q130 292 100 320" stroke="#d3c9b3" stroke-width="2" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <g transform="translate(58,300)">
+          <circle cx="20" cy="20" r="26" fill="#fff" stroke="#C96A3C" stroke-width="2"/>
+          <g stroke="#C96A3C" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 22 l7 -6 l7 6 v9 h-14 Z" fill="#f7e6dc"/>
+            <path d="M20 24 l7 -6 l7 6 v7 h-14" fill="#f7e6dc"/>
+          </g>
+        </g>
+        <!-- 説明・確認：資料＋チェック（右下・スレートブルー） -->
+        <path d="M334 258 Q392 292 422 320" stroke="#d3c9b3" stroke-width="2" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <g transform="translate(402,300)">
+          <circle cx="20" cy="20" r="26" fill="#fff" stroke="#43699E" stroke-width="2"/>
+          <g stroke="#43699E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="8" width="18" height="24" rx="2" fill="#e5edf5"/>
+            <line x1="13" y1="15" x2="23" y2="15"/><line x1="13" y1="20" x2="23" y2="20"/>
+            <path d="M14 26 l3 3 l6 -7"/>
+          </g>
+        </g>
+      </svg>
+      <figcaption>現場の「困った」を、公的資料の在り処へ。ひとつの土台で、業種ごとに。</figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="section-head">
+    <h2>こんなお困りごとはありませんか</h2>
+  </div>
+  <div class="pain-row" style="grid-template-columns:1fr;max-width:760px;">
+    <div class="pain-card">
+      <ul>
+        <li>毎日の記録や報告書づくりに、時間を取られている</li>
+        <li>「AIが便利」とは聞くけれど、何から始めればいいか分からない</li>
+        <li>人手が足りず、一部の人に仕事が集まっている</li>
+        <li>紙やExcelがばらばらで、探すだけで手間がかかる</li>
+      </ul>
+    </div>
+  </div>
+  <p class="section-note">1つでも当てはまれば、お気軽にご相談ください。御社の仕事の流れを伺い、AIで楽にできるところを一緒に探します。</p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>私たちの3つのお手伝い</h2>
+  </div>
+  <div class="promise-grid">
+    <div class="promise"><span class="num">1</span><h3>AIの導入を手伝う</h3></div>
+    <div class="promise"><span class="num">2</span><h3>御社に合わせた道具やAIを作る</h3></div>
+    <div class="promise"><span class="num">3</span><h3>効率化のご相談（AIコンサル）</h3></div>
+  </div>
+  <div class="center-actions"><a href="/service.html" class="btn btn-ghost">できることを見る <span class="arrow" aria-hidden="true">→</span></a></div>
+</section>
+
+<section class="section section-alt">
+  <div class="section-head">
+    <h2>選んでいただける理由</h2>
+  </div>
+  <div class="promise-grid wide-text">
+    <div class="promise"><span class="num">1</span><h3>専門用語を使わずに説明します</h3><p>ITが苦手な方にも、何が楽になるのかを身近な言葉でお伝えします</p></div>
+    <div class="promise"><span class="num">2</span><h3>自社で使って確かめています</h3><p>決算などの社内の仕事に、自分たちでAIを使ってきました。おすすめするのは、使って効果を確かめた方法です</p></div>
+    <div class="promise"><span class="num">3</span><h3>一つのAIにこだわりません</h3><p>いくつものAIを使い分けているので、御社の仕事に合うものを選べます</p></div>
+    <div class="promise"><span class="num">4</span><h3>小さく始められます</h3><p>いきなり大きな仕組みは作りません。1つの作業から試し、効果を見てから広げます</p></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="cta-inner">
+    <h2>その手間、AIに任せませんか。</h2>
+    <p>ご相談は無料です。「こんなことにAIは使える？」という段階でも、お気軽にお聞かせください。</p>
+    <div class="cta-actions">
+      <a href="/contact.html" class="btn btn-primary">まずは無料で相談する <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ わたしたちの姿勢（旧サイトの文章のまま） ============ -->
+<section class="section" id="promise">
+  <div class="section-head">
+    <p class="section-kicker">OUR STANCE</p>
+    <h2>サービス提供の基本
+      <svg class="underline-sketch" width="120" height="10" viewBox="0 0 120 10" aria-hidden="true"><path d="M2 6 Q35 1 60 5 T118 4" stroke="#b8741a" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.55"/></svg>
+    </h2>
+    <p>派手さより、現場に長く使ってもらえる誠実さを大切にしています。</p>
+  </div>
+  <div class="promise-grid">
+    <div class="promise">
+      <span class="num">1</span>
+      <h3>公的資料を「案内する」AI</h3>
+      <p>当社の AI 機能（介護AI司書・障害福祉AI司書 by PubRef）は「答えを出す AI」ではなく「公的資料を案内する AI」として設計されています。法令・告示・通達など公的に発表された資料を根拠に、適切な情報源への最短ルートを提示します。最終判断は利用者ご自身が行います。</p>
+    </div>
+    <div class="promise">
+      <span class="num">2</span>
+      <h3>業界中立</h3>
+      <p>当社のサービスは、特定のフランチャイズ本部・特定の医療法人グループに紐付かない、業界中立のプラットフォームとして設計されています。事業所の皆様が所属先にかかわらず安心して業務に集中できる環境を提供します。</p>
+    </div>
+    <div class="promise">
+      <span class="num">3</span>
+      <h3>個人プランの設計と決済透明性</h3>
+      <p>個人プランは、業務上の個人情報を当社サーバーに蓄積しない設計の入口から始まります。決済処理は Stripe Payments Japan 株式会社を通じて行い、カード情報は当社サーバーに保管されません。契約管理（プラン変更・解約・領収書取得）は Stripe Customer Portal からいつでも実施いただけます。</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ お知らせ（旧サイトの文章のまま） ============ -->
+<section class="section" id="news">
+  <div class="section-head">
+    <p class="section-kicker">NEWS</p>
+    <h2>お知らせ</h2>
+  </div>
+  <ul class="news-list">
+    <li>
+      <span class="news-date">2026.07.22</span>
+      <a href="https://press.portal-th.com/archives/51874" target="_blank" rel="noopener noreferrer">資格試験対策アプリ「PUBREFラーニング」、6資格で無料提供開始</a>
+    </li>
+    <li>
+      <span class="news-date">2026.07.22</span>
+      <a href="https://press.portal-th.com/archives/51875" target="_blank" rel="noopener noreferrer">ケアマネ試験対策アプリ、出題数無制限キャンペーン8/16開始</a>
+    </li>
+    <li>
+      <span class="news-date">2026.07.22</span>
+      <a href="https://press.portal-th.com/archives/51876" target="_blank" rel="noopener noreferrer">税理士試験対策アプリ、出題数無制限キャンペーン実施中</a>
+    </li>
+  </ul>
+
+</section>
+
 </main>
+
+<!-- ============ フッター（共有部品） ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-name">R150works</span>
+        <p>介護・障害福祉・建設・自治会など、現場の「調べる・伝える・つながる」を、公的資料を案内する「司書」のしくみで支えます。</p>
+      </div>
+      <nav class="footer-nav" aria-label="フッターリンク">
+        <a href="/service.html">できること</a>
+        <a href="/works.html">作ったもの</a>
+        <a href="/cases.html">事例</a>
+        <a href="/company.html">会社概要</a>
+        <a href="/contact.html">お問い合わせ</a>
+        <a href="/tokushoho.html">特定商取引法に基づく表記</a>
+        <a href="/terms.html">利用規約</a>
+        <a href="/privacy.html">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="copyright">&copy; 2025-2026 R150works 合同会社. All rights reserved.</div>
+  </div>
+</footer>
+
 </body>
 </html>
