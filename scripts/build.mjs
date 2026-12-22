@@ -18,17 +18,27 @@ const include = (s) => s.replace(/\{\{include:([\w./-]+)\}\}/g, (_, f) => {
 });
 
 fs.copyFileSync(src('site-base.css'), out('assets', 'site.css'));
+// 法定3ページの本文用CSS（本文の見た目を従来どおり保つ。.doc-page 配下だけに効く）
+fs.copyFileSync(src('legal-body.css'), out('assets', 'legal-body.css'));
 
-for (const f of fs.readdirSync(src('pages')).filter((n) => n.endsWith('.html'))) {
-  const raw = read(src('pages', f));
+const pages = fs.readdirSync(src('pages')).filter((n) => n.endsWith('.html')).map((n) => ['pages/' + n, n]);
+// src/pages/legal/ ＝ 法定3ページ（本文は従来のまま・外枠だけ共有部品）
+for (const n of fs.readdirSync(src('pages', 'legal')).filter((n) => n.endsWith('.html'))) pages.push(['pages/legal/' + n, n]);
+
+for (const [rel, f] of pages) {
+  const raw = read(src(rel));
   const m = raw.match(/^<!--meta (\{.*\}) -->\n/);
   if (!m) throw new Error(`${f}: 先頭に <!--meta {...} --> がありません`);
   const meta = JSON.parse(m[1]);
   const content = include(raw.slice(m[0].length));
   const name = meta.out || f;
   let html = layout
+    // 省略可：robots（未指定=noindex／空文字=出さない）・description（空文字=出さない）・mainClass・headExtra
+    .replace('{{robotsmeta}}\n', () => (meta.robots === undefined ? '<meta name="robots" content="noindex">\n' : meta.robots ? meta.robots + '\n' : ''))
+    .replace('{{headextra}}', () => meta.headExtra || '')
+    .replace('<main{{mainclass}}>', () => (meta.mainClass ? `<main class="${meta.mainClass}">` : '<main>'))
     .replace('{{title}}', meta.title)
-    .replace('{{description}}', meta.description)
+    .replace(/<meta name="description" content="\{\{description\}\}" \/>\n/, () => (meta.description === '' ? '' : `<meta name="description" content="${meta.description}" />\n`))
     .replace('{{content}}', () => content);
   // 現在のページのナビに aria-current を付ける
   html = html.replace(new RegExp(`(<nav class="site-nav"[\\s\\S]*?<a href="/${name}")`), '$1 aria-current="page"');
