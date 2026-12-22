@@ -30,7 +30,7 @@
       </span>
       <span>
         <span class="brand-name">R150works</span>
-        <span class="brand-sub">合同会社</span>
+        <span class="brand-sub"><x-ph>合同<wbr>会社</x-ph></span>
       </span>
     </a>
     <div class="header-actions">
@@ -43,7 +43,7 @@
       <a href="/service.html">できること</a>
       <a href="/works.html">作ったもの</a>
       <a href="/cases.html">事例</a>
-      <a href="/company.html">会社概要</a>
+      <a href="/company.html"><x-ph>会社<wbr>概要</x-ph></a>
       <a href="/contact.html" aria-current="page" class="nav-cta">お問い合わせ</a>
     </nav>
   </div>
@@ -81,14 +81,14 @@
   <div class="section-head">
     <p class="section-kicker">CONTACT</p>
     <h1 style="font-size:clamp(24px,4vw,34px);color:var(--primary);margin:0 0 var(--s3);line-height:1.35;">お問い合わせ</h1>
-    <p>その手間、AIに任せませんか。ご相談は無料です。「こんなことにAIは使える？」という段階でも、お気軽にお聞かせください。</p>
+    <p><x-ph>その<wbr>手間、<wbr>AIに<wbr>任せませんか。<wbr>ご相談は<wbr>無料です。<wbr>「こんなことに<wbr>AIは<wbr>使える？」という<wbr>段階でも、<wbr>お気軽に<wbr>お聞かせください。</x-ph></p>
   </div>
   <form class="contact-form" name="contact" method="POST" action="/contact-thanks.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
     <div id="form-summary" class="form-summary" role="alert" tabindex="-1" hidden></div>
     <input type="hidden" name="form-name" value="contact" />
     <p class="hp-field" aria-hidden="true"><label>入力しないでください <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
     <div class="field">
-      <label for="f-name">お名前<span class="req">必須</span></label>
+      <label for="f-name"><x-ph>お名前<wbr></x-ph><span class="req">必須</span></label>
       <input type="text" id="f-name" name="name" required autocomplete="name" aria-describedby="e-name" />
       <p class="field-error" id="e-name" hidden></p>
     </div>
@@ -98,35 +98,35 @@
       <p class="field-error" id="e-company" hidden></p>
     </div>
     <div class="field">
-      <label for="f-email">メールアドレス<span class="req">必須</span></label>
+      <label for="f-email"><x-ph>メールアドレス<wbr></x-ph><span class="req">必須</span></label>
       <input type="email" id="f-email" name="email" required autocomplete="email" aria-describedby="e-email" />
       <p class="field-error" id="e-email" hidden></p>
     </div>
     <div class="field">
-      <label for="f-tel">電話番号<span class="opt">任意</span></label>
+      <label for="f-tel"><x-ph>電話<wbr>番号<wbr></x-ph><span class="opt">任意</span></label>
       <input type="tel" id="f-tel" name="tel" autocomplete="tel" />
     </div>
     <fieldset class="field radio-group">
-      <legend>ご相談の内容<span class="opt">任意</span></legend>
-      <label class="radio"><input type="radio" name="topic" value="AIの導入" /><span>AIの導入</span></label>
+      <legend><x-ph>ご相談の<wbr>内容<wbr></x-ph><span class="opt">任意</span></legend>
+      <label class="radio"><input type="radio" name="topic" value="AIの導入" /><span><x-ph>AIの<wbr>導入</x-ph></span></label>
       <label class="radio"><input type="radio" name="topic" value="システムづくり" /><span>システムづくり</span></label>
       <label class="radio"><input type="radio" name="topic" value="製品について" /><span>製品について</span></label>
       <label class="radio"><input type="radio" name="topic" value="その他" /><span>その他</span></label>
     </fieldset>
     <div class="field">
-      <label for="f-body">くわしい内容<span class="opt">任意</span></label>
+      <label for="f-body"><x-ph>くわしい<wbr>内容<wbr></x-ph><span class="opt">任意</span></label>
       <textarea id="f-body" name="message"></textarea>
     </div>
     <div class="form-submit">
-      <p class="privacy-note">ご入力いただいた内容（お名前・会社名・メールアドレス・電話番号・ご相談の内容・くわしい内容）は、ご相談への返信と対応のためにだけ使います。入力内容は、フォームの受付サービス（Netlify・米国）に保管されます。詳しくは<a href="/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
-      <p class="submit-lead">2営業日以内にメールでお返事します。</p>
-      <button type="submit" class="btn btn-primary" id="submit-btn">この内容で送信する</button>
-      <p class="field-error submit-error" id="form-offline" role="alert" hidden>インターネットにつながっていないようです。入力内容はこのまま残っています。電波のよい場所でもう一度押してください。</p>
-      <p class="field-error submit-error" id="form-timeout" role="alert" hidden>送信に時間がかかっています。1分ほど待っても画面が変わらないときは、もう一度押すか、<a href="mailto:info@r150works.com?subject=お問い合わせ">info@r150works.com</a> へメールでお送りください。</p>
+      <p class="privacy-note"><x-ph>ご入力いただいた<wbr>内容<wbr>（お名前・<wbr>会社名・<wbr>メールアドレス・<wbr>電話<wbr>番号・<wbr>ご相談の<wbr>内容・<wbr>くわしい<wbr>内容）は、<wbr>ご相談への<wbr>返信と<wbr>対応のためにだけ<wbr>使います。<wbr>入力<wbr>内容は、<wbr>フォームの<wbr>受付<wbr>サービス<wbr>（Netlify・<wbr>米国）に<wbr>保管されます。<wbr>詳しくは<wbr></x-ph><a href="/privacy.html">プライバシーポリシー</a><x-ph>を<wbr>ご覧ください。</x-ph></p>
+      <p class="submit-lead"><x-ph>2営業日以内に<wbr>メールで<wbr>お返事します。</x-ph></p>
+      <button type="submit" class="btn btn-primary" id="submit-btn"><x-ph>この<wbr>内容で<wbr>送信する</x-ph></button>
+      <p class="field-error submit-error" id="form-offline" role="alert" hidden><x-ph>インターネットに<wbr>つながっていないようです。<wbr>入力<wbr>内容は<wbr>このまま<wbr>残っています。<wbr>電波のよい<wbr>場所でもう一度押してください。</x-ph></p>
+      <p class="field-error submit-error" id="form-timeout" role="alert" hidden><x-ph>送信に<wbr>時間がかかっています。<wbr>1分ほど<wbr>待っても<wbr>画面が<wbr>変わらないときは、<wbr>もう一度押すか、<wbr></x-ph><a href="mailto:info@r150works.com?subject=お問い合わせ">info@r150works.com</a> <x-ph>へ<wbr>メールで<wbr>お送りください。</x-ph></p>
     </div>
   </form>
-  <p class="form-after">フォームがうまく送れない場合は、<a href="mailto:info@r150works.com?subject=お問い合わせ">info@r150works.com</a> へメールでお送りください。<br>
-    お電話をご希望の方は、上記メールにて事前にご連絡ください。電話番号を遅滞なくお知らせいたします。</p>
+  <p class="form-after"><x-ph>フォームが<wbr>うまく<wbr>送れない<wbr>場合は、<wbr></x-ph><a href="mailto:info@r150works.com?subject=お問い合わせ">info@r150works.com</a> <x-ph>へ<wbr>メールで<wbr>お送りください。</x-ph><br>
+    <x-ph>お電話を<wbr>ご希望の<wbr>方は、<wbr>上記<wbr>メールにて<wbr>事前に<wbr>ご連絡ください。<wbr>電話<wbr>番号を<wbr>遅滞なく<wbr>お知らせいたします。</x-ph></p>
 </section>
 <script>
 (function () {
@@ -225,20 +225,20 @@
     <div class="footer-top">
       <div class="footer-brand">
         <span class="brand-name">R150works</span>
-        <p>調べる・書く・伝える手間を、御社に合わせたシステムとAIで減らします。</p>
+        <p><x-ph>調べる・<wbr>書く・<wbr>伝える<wbr>手間を、<wbr>御社に<wbr>合わせた<wbr>システムと<wbr>AIで<wbr>減らします。</x-ph></p>
       </div>
       <nav class="footer-nav" aria-label="フッターリンク">
         <a href="/service.html">できること</a>
         <a href="/works.html">作ったもの</a>
         <a href="/cases.html">事例</a>
-        <a href="/company.html">会社概要</a>
+        <a href="/company.html"><x-ph>会社<wbr>概要</x-ph></a>
         <a href="/contact.html">お問い合わせ</a>
-        <a href="/tokushoho.html">特定商取引法に基づく表記</a>
-        <a href="/terms.html">利用規約</a>
+        <a href="/tokushoho.html"><x-ph>特定<wbr>商取引法に<wbr>基づく<wbr>表記</x-ph></a>
+        <a href="/terms.html"><x-ph>利用<wbr>規約</x-ph></a>
         <a href="/privacy.html">プライバシーポリシー</a>
       </nav>
     </div>
-    <div class="copyright">&copy; 2025 R150works 合同会社. All rights reserved.</div>
+    <div class="copyright"><x-ph>&copy; 2025 R150works 合同<wbr>会社. All rights reserved.</x-ph></div>
   </div>
 </footer>
 

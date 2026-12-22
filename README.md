@@ -114,3 +114,4 @@ r150works-lp/
 - 外枠（ヘッダー・フッター）＝`src/layout.html` の1か所。ページ本文＝`src/pages/`。旧サイト由来の部品＝`src/fragments/`。
 - 手元確認：`public/` をルートにして配信する（例 `cd public && npx serve`）。リンクは `/xxx.html` 形式。
 - お問い合わせフォームは Netlify Forms（`name="contact"`）。通知先メールは Netlify 管理画面の Forms > Form notifications で設定する。
+- 日本語の改行位置は build.mjs が `scripts/phrase-break.mjs` で `<wbr>` を入れる（文字は変えない）。割れてはいけない語を見つけたら同ファイルの `KEEP` / `NOWRAP` に足す。

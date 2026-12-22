@@ -42,3 +42,13 @@
   .doc-tokushoho > table > tbody > tr > th { border-bottom: none; }
   .doc-tokushoho > table > tbody > tr { margin: 0 0 12px; }
 }
+/* 列の多い表・見出し2列の表：スマホでは語が割れないよう積み直す（本文HTMLは変えない） */
+@media (max-width: 640px) {
+  .doc-page:not(.doc-tokushoho) table, .doc-page:not(.doc-tokushoho) tbody { display: block; width: 100%; }
+  .doc-page:not(.doc-tokushoho) tr { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 12px; }
+  /* 1行目が見出しの表：1列目を全幅、残りを2列に並べる（見出し行も同じ並び） */
+  .doc-page:not(.doc-tokushoho) tr > :first-child { grid-column: 1 / -1; background: var(--color-bg-soft); font-weight: 700; }
+  .doc-page:not(.doc-tokushoho) tr > :last-child:nth-child(even) { grid-column: 1 / -1; }
+  /* 左が見出しの表：上下に積む */
+  .doc-page:not(.doc-tokushoho) tr > th:first-child + td { grid-column: 1 / -1; }
+}

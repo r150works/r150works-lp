@@ -543,3 +543,40 @@ a.promise-link:focus-visible { outline: 3px solid rgba(28,52,100,0.4); outline-o
   .brand-name { font-size: 16px; }
   .header-cta { padding: 0 12px; }
 }
+
+/* ---------- 日本語の折り返し（2026-12）---------- */
+/* 改行は build.mjs が入れる <wbr>（文節の切れ目）・空白・句読点だけ。長すぎる語のみ途中で折る */
+body { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+x-nb { white-space: nowrap; }
+p, li, td, dd { text-wrap: pretty; }
+h1, h2, h3, h4, figcaption, .section-head p, .section-note, .lead, .hero-oneline, .hero-free, .flag-tagline, .mini-tag { text-wrap: balance; }
+.hero h1 { text-wrap: balance; }
+input, textarea, select { word-break: normal; }
+/* 画面の操作で後から差し込むエラー文は <wbr> がないため、ブラウザ任せの折り返し */
+.field-error[id^="e-"], .form-summary li { word-break: normal; word-break: auto-phrase; }
+
+/* ---------- スマホ：中央寄せをやめて左寄せ（2026-12）。ボタンの形と中の文字は変えない ---------- */
+.status { white-space: nowrap; }
+/* 小さいカードは幅が狭いので、状態の札は製品名の下の段へ */
+.mini-top { flex-wrap: wrap; }
+.mini-top h3 { flex: 1 1 calc(100% - 40px); }
+.mini-top .status { margin-left: 40px; }
+@media (max-width: 640px) {
+  .section-head, .products-head, .section-note, .lead-text, .cta-inner, .contact-inner, .form-after,
+  .form-submit, .price-box, .hero-oneline, .hero-free, .comic figcaption { text-align: left; }
+  .section > h2 { text-align: left !important; }
+  .underline-sketch { margin-left: 0; }
+  .products-head, .hero-strip-inner, .cta-actions { justify-content: flex-start; }
+  .products-head, .section-note, .lead-text { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .cta-inner { padding-left: var(--gutter); padding-right: var(--gutter); }
+  /* 製品名は印の横に広く取り、状態の札は下の段へ */
+  .flag-card .tag-row { flex-wrap: wrap; }
+  .flag-card .tag-row h3 { flex: 1 1 calc(100% - 44px); }
+  .tag-row .status { margin-left: 44px; }
+  /* 事例・会社概要の表：見出しを上に積む */
+  .info-table, .info-table tbody, .info-table tr, .info-table th, .info-table td { display: block; }
+  .info-table th { width: 100%; border-bottom: none; padding-bottom: 4px; }
+  .info-table td { padding-top: 10px; }
+}
+/* とても狭い画面だけ、名称と読みの間の改行を許す */
+@media (max-width: 360px) { h3 x-nb { white-space: normal; } }
