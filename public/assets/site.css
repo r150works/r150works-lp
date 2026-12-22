@@ -515,7 +515,7 @@ a.promise-link:focus-visible { outline: 3px solid rgba(28,52,100,0.4); outline-o
 .form-submit .btn { min-width: 280px; justify-content: center; min-height: 52px; font-size: 16px; }
 .form-submit .btn:disabled { opacity: .7; cursor: wait; }
 .submit-error { text-align: left; margin-top: var(--s3); }
-.privacy-note { margin: var(--s3) 0 0; font-size: 15px; color: var(--ink-soft); }
+.privacy-note { margin: var(--s3) 0 0; font-size: 15.5px; color: var(--ink-soft); }
 @media (max-width: 640px) {
   .form-submit .btn { width: 100%; min-width: 0; height: 56px; font-size: 17px; }
   .thanks-actions .btn { width: 100%; justify-content: center; }
