@@ -91,7 +91,7 @@ a { color: var(--primary); text-underline-offset: 3px; }
 .brand-mark { flex: 0 0 auto; }
 .brand-name {
   font-weight: 700; font-size: 19px; color: var(--primary);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.04em; white-space: nowrap;
 }
 .brand-sub { font-size: 11px; color: var(--ink-soft); letter-spacing: 0.06em; }
 
@@ -338,7 +338,7 @@ a { color: var(--primary); text-underline-offset: 3px; }
 /* ---------- 3つの約束 ---------- */
 .promise-grid {
   max-width: var(--wrap); margin: 0 auto; padding: 0 var(--s4);
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s4);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--s4);
 }
 .promise {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
@@ -518,7 +518,7 @@ a.promise-link:focus-visible { outline: 3px solid rgba(28,52,100,0.4); outline-o
 .submit-error { text-align: left; margin-top: var(--s3); }
 .privacy-note { margin: 0 0 var(--s3); font-size: 15.5px; font-weight: 400; text-align: left; color: var(--ink); line-height: 1.8; }
 @media (max-width: 640px) {
-  .form-submit .btn { width: 100%; min-width: 0; height: 56px; font-size: 17px; }
+  .form-submit .btn { width: 100%; min-width: 0; min-height: 56px; font-size: min(17px, 5vw); padding-left: 12px; padding-right: 12px; }
   .thanks-actions .btn { width: 100%; justify-content: center; }
 }
 
@@ -536,24 +536,29 @@ a.promise-link:focus-visible { outline: 3px solid rgba(28,52,100,0.4); outline-o
 .contact-form input, .contact-form textarea, .form-summary, .field-error { scroll-margin-top: 120px; }
 .site-nav a[aria-current]:not(.nav-cta) { color: var(--primary); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 @media (max-width: 640px) { .news-list a { display: block; padding: 8px 0; } }
-@media (max-width: 380px) {
-  .header-inner { padding: 10px 12px; gap: 8px; }
-  .brand { gap: 6px; }
+@media (max-width: 640px) {
+  /* ヘッダー：文字は画面幅に合わせて縮め、会社名とメニューは常に1行で残す */
+  .header-inner { padding: 10px 12px; gap: 6px; }
+  .brand { gap: 6px; flex: 0 0 auto; }
   .brand-mark svg { width: 30px; height: 30px; }
-  .brand-name { font-size: 16px; }
-  .header-cta { padding: 0 12px; }
+  .brand-name { font-size: min(19px, 4.6vw); }
+  .header-actions { flex: 1 1 0; min-width: 0; gap: 4px; justify-content: flex-end; }
+  /* 「相談する」が入りきらない時は、枠の2段目へ送って隠す */
+  .cta-slot { flex: 1 1 0; min-width: 0; height: 44px; overflow: hidden; display: flex; flex-wrap: wrap; justify-content: flex-end; }
+  .cta-slot::before { content: ""; width: 1px; height: 44px; }
+  .header-cta { padding: 0 8px; font-size: min(15px, 3.6vw); letter-spacing: 0; }
+  .nav-toggle { min-width: 44px; padding: 4px 2px; }
+  .nav-toggle-label { font-size: min(11px, 2.8vw); white-space: nowrap; }
 }
 
 /* ---------- 日本語の折り返し（2026-12）---------- */
-/* 改行は build.mjs が入れる <wbr>（文節の切れ目）・空白・句読点だけ。長すぎる語のみ途中で折る */
-body { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+/* 本文は通常の日本語組版（右端まで詰める・禁則のみ）。長すぎる語だけ途中で折る */
+body { overflow-wrap: anywhere; line-break: strict; }
+/* 見出し・短いキャッチ・ボタンだけ文節改行（build.mjs が <wbr> を入れる） */
+h1, h2, h3, h4, .btn, .flag-link, .mini-link, .hero-oneline, .flag-tagline, .mini-tag { word-break: keep-all; }
+h1, h2, h3, h4, .hero-oneline, .flag-tagline, .mini-tag { text-wrap: balance; }
 x-nb { white-space: nowrap; }
-p, li, td, dd { text-wrap: pretty; }
-h1, h2, h3, h4, figcaption, .section-head p, .section-note, .lead, .hero-oneline, .hero-free, .flag-tagline, .mini-tag { text-wrap: balance; }
-.hero h1 { text-wrap: balance; }
-input, textarea, select { word-break: normal; }
-/* 画面の操作で後から差し込むエラー文は <wbr> がないため、ブラウザ任せの折り返し */
-.field-error[id^="e-"], .form-summary li { word-break: normal; word-break: auto-phrase; }
+.notice-link { white-space: nowrap; }
 
 /* ---------- スマホ：中央寄せをやめて左寄せ（2026-12）。ボタンの形と中の文字は変えない ---------- */
 .status { white-space: nowrap; }
@@ -578,9 +583,14 @@ input, textarea, select { word-break: normal; }
   .info-table th { width: 100%; border-bottom: none; padding-bottom: 4px; }
   .info-table td { padding-top: 10px; }
 }
-/* とても狭い画面だけ、名称と読みの間の改行を許す */
-@media (max-width: 360px) { h3 x-nb { white-space: normal; } }
-/* スマホの本文・説明文は行を右端まで詰める（balance/pretty は見出しだけ） */
+/* スマホ：画面端の余白16pxは保ち、カード内の余白を詰めて1行を長くする */
 @media (max-width: 640px) {
-  p, li, td, dd, figcaption, .section-head p, .section-note, .lead, .hero-oneline, .hero-free, .flag-tagline, .mini-tag { text-wrap: wrap; }
+  .hero-grid, .hero-strip, .promise-grid, .mini-grid, .flagship-grid { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .pain-card, .promise, .flag-card .body, .price-box { padding: 20px var(--s3); }
+  .mini-card { padding: 20px var(--s3) var(--s3); }
+  .contact-form { padding: 20px var(--s3); }
+  /* 大見出しは「「困った」を、」が1行に収まる大きさ */
+  .hero h1 { font-size: 7.6vw; }
+  .flag-card h3 { font-size: min(22px, 5.4vw); }
+  .flag-link { padding-left: var(--s3); padding-right: var(--s3); }
 }

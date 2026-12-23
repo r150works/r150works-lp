@@ -1,16 +1,14 @@
-// 日本語の改行位置の指定：文節の切れ目に <wbr> を入れる（CSS の word-break:keep-all と対）。
-// 文字は変えない。足すのは <wbr> <x-ph>（flex の中で文を1かたまりに保つ） <x-nb>（途中で割らない）の3つだけ。
+// 見出し・短いキャッチ・ボタンの改行位置の指定：文節の切れ目に <wbr> を入れる（CSS の word-break:keep-all と対）。
+// 本文は通常の折り返しなので何も足さない。文字は変えず、足すのは <wbr> <x-ph>（flex の中で文を1かたまりに保つ） <x-nb>（途中で割らない）だけ。
 const seg = new Intl.Segmenter('ja', { granularity: 'word' });
 
-const SKIP = new Set(['script', 'style', 'svg', 'title', 'option', 'textarea', 'select', 'head']);
-const BLOCK = new Set('address article aside body br button dd div dl dt fieldset figcaption figure footer form h1 h2 h3 h4 header hr label legend li main nav ol p section table tbody td th thead tr ul'.split(' '));
+// 対象：h1〜h4 と、下のクラスを持つ要素
+const TARGET = /(<(h[1-4])\b[^>]*>|<(a|p|span|button)\b[^>]*\bclass="(?:[^"]* )?(?:btn|flag-link|mini-link|hero-oneline|flag-tagline|mini-tag)(?: [^"]*)?"[^>]*>)([\s\S]*?)(<\/(?:\2|\3)>)/g;
 
 // 途中で切らない語（分かち書きが割ってしまうもの）
 const KEEP = /お問い合わせ|問い合わせ|お申し込み|申し込み|お知らせ|組み合わせ|打ち合わせ|取り扱い|受け付け|支払い|切り替え|立ち上げ|取り組み|振り込み|読み取り|書き出し|見直し|手書き|振込|困りごと|受け|見守り|取り引き|繰り返し|引き続き|引き落とし|問い|お試し|お返事|ご覧|ご利用|ご相談|ご登録|ご契約|ご請求|ご負担|お客様|お手続き|お支払|お気軽|連絡網|一つずつ|一時|一括|一部|二丁目|配食事業者|所属先|在り処|お困りごと|お受け|お墓|あおぞらネット銀行|つながって|第\d+条の\d+/g;
-// 分かち書きでは出ないが、改行してよい位置
-const EXTRA = /(?<=ご利用|ご登録)(?=いただ)|(?<=これまで)(?=どおり)|(?<=して)(?=おりません)|(?<=クレジット)(?=カード)/g;
 // 1行に収めたいまとまり（名称と読み、数と単位）
-const NOWRAP = /[A-Za-z][A-Za-z0-9]*（[ぁ-んァ-ヶー]+）|[+＋]?\d[\d,]* (?:円|件|問|通|席|名|分|日間|か月)(?:／月・?)?|○○法第○条|月額 \d[\d,]* 円/g;
+const NOWRAP = /（[ぁ-んァ-ヶー]+）|「[^「」]{1,4}」[をはがにでも]、|いただける理由|提供の基本|[+＋]?\d[\d,]* (?:円|件|問|通|席|名|分|日間|か月)(?:／月・?)?|○○法第○条|月額 \d[\d,]* 円/g;
 
 const NO_HEAD = /^[、。，．！？）」』】〕｝〉》・ー…々ぁぃぅぇぉっゃゅょゎァィゥェォッャュョ：；%％〜～)\]}.,!?:;/]/;
 const OPEN = /[（「『【〔｛〈《(\[{]$/;
@@ -43,7 +41,7 @@ function canBreak(p, n) {
   return core(p) >= 2 && core(n) >= 2;
 }
 
-export function breakPoints(text) {
+function breakPoints(text) {
   const parts = [...seg.segment(text)].map((s) => ({ s: s.segment, i: s.index }));
   const keep = [...text.matchAll(KEEP), ...text.matchAll(NOWRAP)].map((m) => [m.index, m.index + m[0].length]);
   const out = new Set();
@@ -54,67 +52,37 @@ export function breakPoints(text) {
     const kept = keep.some(([a]) => a === at) && !/\s$|[（「『]$/.test(text.slice(0, at)) && !PREFIX.test(parts[k - 1].s);
     if (kept || canBreak(parts[k - 1].s, parts[k].s)) out.add(at);
   }
-  // 長い言い回しは、行の右端が大きく空かないよう切れ目を足す
-  for (const m of text.matchAll(EXTRA)) out.add(m.index);
+  // 長いカタカナ語の連なりは、語の間で折れるようにする
+  for (const m of text.matchAll(/(?<=プライバシー)(?=ポリシー)/g)) out.add(m.index);
   return out;
 }
 
-export function addBreaks(html) {
-  const tokens = html.split(/(<!--[\s\S]*?-->|<!DOCTYPE[^>]*>|<\/?[A-Za-z][^\s/>]*(?:\s+(?:"[^"]*"|'[^']*'|[^'">])*)?\/?>)/i);
-  const groups = [[]];
-  let skip = null;
-  for (let i = 0; i < tokens.length; i++) {
-    const t = tokens[i];
-    if (i % 2) {
-      const m = t.match(/^<(\/?)([A-Za-z][^\s/>]*)/);
-      if (!m) continue;
-      const name = m[2].toLowerCase();
-      if (skip) { if (m[1] && name === skip) skip = null; continue; }
-      if (!m[1] && SKIP.has(name) && !t.endsWith('/>')) skip = name;
-      if (BLOCK.has(name) || SKIP.has(name)) groups.push([]);
-    } else if (!skip && t) groups.at(-1).push(i);
-  }
-  const marks = new Map(); // token番号 → その中の <wbr> 位置
-  const mark = (i, at) => (marks.get(i) || marks.set(i, new Set()).get(i)).add(at);
-  for (const g of groups) {
-    // 実体参照（&copy; など）は1文字として扱う
-    const chars = [];
-    const owner = [];
-    for (const i of g) {
-      let pos = 0;
-      for (const c of tokens[i].match(/&#?\w+;|[\s\S]/g)) {
-        chars.push(c.length > 1 && c[0] === '&' ? '&' : c);
-        owner.push([i, pos, c.length]);
-        pos += c.length;
-      }
-    }
-    if (!chars.join('').trim()) continue;
-    const units = [];
-    chars.forEach((c, k) => { for (let u = 0; u < c.length; u++) units.push(k); });
-    for (const at of breakPoints(chars.join(''))) {
-      const [i, pos] = owner[units[at]];
-      if (pos > 0) { mark(i, pos); continue; }
-      // 文の切れ目がタグの境目にあるとき：閉じタグをまたぐなら次の文の頭、そうでなければ前の文の末尾
-      const [j] = owner[units[at] - 1];
-      const closes = tokens.slice(j + 1, i).some((t) => t.startsWith('</'));
-      if (closes) mark(i, 0); else mark(j, tokens[j].length);
-    }
-  }
-  for (const g of groups) for (const i of g) {
-    const t = tokens[i];
-    const nb = [...t.matchAll(NOWRAP)].map((m) => [m.index, m.index + m[0].length]);
-    const w = marks.get(i) || new Set();
-    if (!w.size && !nb.length) continue;
+// 要素の中身（タグ混じり）に <wbr> と <x-nb> を足す。タグをまたぐ文も1続きの文として区切る
+function mark(inner) {
+  const tokens = inner.split(/(<[^>]*>)/);
+  const text = tokens.filter((_, i) => i % 2 === 0).join('');
+  const points = breakPoints(text);
+  const nb = [...text.matchAll(NOWRAP)].map((m) => [m.index, m.index + m[0].length]);
+  let base = 0;
+  return tokens.map((t, i) => {
+    if (i % 2) return t;
     let s = '';
-    for (let p = 0; p <= t.length; p++) {
-      if (nb.some(([, b]) => b === p)) s += '</x-nb>';
-      if (w.has(p)) s += '<wbr>';
-      if (nb.some(([a]) => a === p)) s += '<x-nb>';
-      s += t[p] ?? '';
+    for (let p = 0; p < t.length; p++) {
+      if (nb.some(([, b]) => b === base + p)) s += '</x-nb>';
+      if (points.has(base + p)) s += '<wbr>';
+      if (nb.some(([a]) => a === base + p)) s += '<x-nb>';
+      s += t[p];
     }
+    base += t.length;
+    if (nb.some(([, b]) => b === base)) s += '</x-nb>';
+    if (s === t) return t;
     // 前後の改行・字下げは外に残す
-    const [, head, body, tail] = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
-    tokens[i] = `${head}<x-ph>${body}</x-ph>${tail}`;
-  }
-  return tokens.join('');
+    const [, head, body, end] = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return `${head}<x-ph>${body}</x-ph>${end}`;
+  }).join('');
 }
+
+export const addBreaks = (html) => {
+  const at = html.indexOf('<body');
+  return html.slice(0, at) + html.slice(at).replace(TARGET, (_, open, h, tag, inner, close) => open + mark(inner) + close);
+};
