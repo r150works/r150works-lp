@@ -8,7 +8,7 @@ const TARGET = /(<(h[1-4])\b[^>]*>|<(a|p|span|button)\b[^>]*\bclass="(?:[^"]* )?
 // 途中で切らない語（分かち書きが割ってしまうもの）
 const KEEP = /お問い合わせ|問い合わせ|お申し込み|申し込み|お知らせ|組み合わせ|打ち合わせ|取り扱い|受け付け|支払い|切り替え|立ち上げ|取り組み|振り込み|読み取り|書き出し|見直し|手書き|振込|困りごと|受け|見守り|取り引き|繰り返し|引き続き|引き落とし|問い|お試し|お返事|ご覧|ご利用|ご相談|ご登録|ご契約|ご請求|ご負担|お客様|お手続き|お支払|お気軽|連絡網|一つずつ|一時|一括|一部|二丁目|配食事業者|所属先|在り処|お困りごと|お受け|お墓|あおぞらネット銀行|つながって|第\d+条の\d+/g;
 // 1行に収めたいまとまり（名称と読み、数と単位）
-const NOWRAP = /（[ぁ-んァ-ヶー]+）|「[^「」]{1,4}」[をはがにでも]、|いただける理由|提供の基本|[+＋]?\d[\d,]* (?:円|件|問|通|席|名|分|日間|か月)(?:／月・?)?|○○法第○条|月額 \d[\d,]* 円/g;
+const NOWRAP = /（[ぁ-んァ-ヶー]+）|いただける理由|提供の基本|[+＋]?\d[\d,]* (?:円|件|問|通|席|名|分|日間|か月)(?:／月・?)?|○○法第○条|月額 \d[\d,]* 円/g;
 
 const NO_HEAD = /^[、。，．！？）」』】〕｝〉》・ー…々ぁぃぅぇぉっゃゅょゎァィゥェォッャュョ：；%％〜～)\]}.,!?:;/]/;
 const OPEN = /[（「『【〔｛〈《(\[{]$/;
@@ -84,5 +84,5 @@ function mark(inner) {
 
 export const addBreaks = (html) => {
   const at = html.indexOf('<body');
-  return html.slice(0, at) + html.slice(at).replace(TARGET, (_, open, h, tag, inner, close) => open + mark(inner) + close);
+  return html.slice(0, at) + html.slice(at).replace(TARGET, (all, open, h, tag, inner, close) => (open.includes('fit-lines') ? all : open + mark(inner) + close));
 };

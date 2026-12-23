@@ -8,7 +8,31 @@
 <section class="hero" id="top">
   <div class="hero-grid">
     <div class="hero-copy">
-      <h1>現場の「困った」を、<br><span class="mark">AIで仕組み</span>に。</h1>
+      <h1 class="fit-lines"><span class="hl"><span>現場の「困った」を、</span></span><span class="hl"><span><span class="mark">AIで仕組み</span>に。</span></span></h1>
+      <script>
+      // 大見出しは常に2行。実際の表示幅を測り、入らない時だけ縮める（端末の文字拡大にも追従）
+      (function () {
+        var h = document.querySelector('.fit-lines');
+        var lines = [].slice.call(h.querySelectorAll('.hl > span'));
+        function fit() {
+          var k = 1;
+          h.style.removeProperty('--fit');
+          for (var i = 0; i < 4; i++) {
+            var w = Math.max.apply(null, lines.map(function (l) { return l.getBoundingClientRect().width; }));
+            if (w <= h.clientWidth) return;
+            k *= h.clientWidth / w * 0.99;
+            h.style.setProperty('--fit', k);
+          }
+        }
+        fit();
+        addEventListener('resize', fit);
+        if (document.fonts) document.fonts.ready.then(fit);
+        if (window.ResizeObserver) {
+          var ro = new ResizeObserver(function () { requestAnimationFrame(fit); });
+          lines.forEach(function (l) { ro.observe(l); });
+        }
+      })();
+      </script>
       <p class="lead">調べる・書く・伝える手間を、御社に合わせたシステムで減らします。</p>
       <div class="hero-actions">
         <span class="hero-oneline">その手間、AIに任せませんか。</span>
